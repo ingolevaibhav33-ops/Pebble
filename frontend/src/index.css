@@ -1,0 +1,178 @@
+:root {
+  /* Warm Alabaster Canvas & Crisp Card Surfaces */
+  --canvas: #faf7f2;
+  --surface-card: #ffffff;
+  --surface-soft: #f5f0e8;
+  --border-subtle: #eae4da;
+  --border-strong: #d5cbbd;
+
+  /* High-Contrast Warm Ink */
+  --ink-primary: #24201c;
+  --ink-secondary: #544b42;
+  --ink-muted: #70665b;
+
+  /* Hue-Shifted Vibrant Expressive Palette */
+  --sage: #2f6f5e;
+  --sage-hover: #255a4c;
+  --mint-glow: #a7f3d0;
+  --on-mint: #124032;
+
+  --terracotta: #e06d53;
+  --terracotta-hover: #ca5c43;
+  --berry-blush: #f9d5ce;
+  --on-blush: #732819;
+
+  --focus-ring: #2f6f5e;
+
+  --shadow-card:
+    0 1px 2px rgba(36, 32, 28, 0.04),
+    0 6px 20px -4px rgba(36, 32, 28, 0.06);
+  --shadow-elevated:
+    0 2px 6px rgba(36, 32, 28, 0.05),
+    0 14px 32px -6px rgba(36, 32, 28, 0.10);
+
+  --radius-squircle: 26px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(167, 243, 208, 0.24), transparent 36%),
+    radial-gradient(circle at 88% 14%, rgba(249, 213, 206, 0.32), transparent 38%);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--ink-primary);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  transition:
+    transform 0.18s var(--spring-ease),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  min-height: 44px;
+  color: var(--ink-primary);
+}
+
+.expressive-card {
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-squircle);
+  box-shadow: var(--shadow-card);
+}
+
+.expressive-card-elevated {
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-squircle);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Springy 6-state companion keyframes */
+@keyframes pebble-idle {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-4px) scale(1.02, 0.98); }
+}
+
+@keyframes pebble-thinking {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(3.5deg) translateY(-4px); }
+}
+
+@keyframes pebble-planning {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.03, 0.97) translateY(-5px); }
+}
+
+@keyframes pebble-focusing {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.01); }
+}
+
+@keyframes pebble-cheering {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-18px) scale(0.93, 1.08); }
+  50% { transform: translateY(0) scale(1.07, 0.93); }
+  72% { transform: translateY(-9px) scale(0.97, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes pebble-resting {
+  0%, 100% { transform: translateY(1px) scale(1.01, 0.99); }
+  50% { transform: translateY(-2px) scale(0.99, 1.01); }
+}
+
+@keyframes sparkle-burst {
+  0% { opacity: 0; transform: scale(0.35) translateY(6px); }
+  35% { opacity: 1; transform: scale(1.15) translateY(-4px); }
+  100% { opacity: 0; transform: scale(0.8) translateY(-16px); }
+}
+
+@keyframes surface-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-pebble-idle { animation: pebble-idle 3.6s ease-in-out infinite; }
+.animate-pebble-thinking { animation: pebble-thinking 1.2s var(--spring-ease) infinite; }
+.animate-pebble-planning { animation: pebble-planning 1.6s var(--spring-ease) infinite; }
+.animate-pebble-focusing { animation: pebble-focusing 3.2s ease-in-out infinite; }
+.animate-pebble-cheering { animation: pebble-cheering 0.8s var(--spring-ease); }
+.animate-pebble-resting { animation: pebble-resting 4.4s ease-in-out infinite; }
+.animate-sparkle { animation: sparkle-burst 1.1s var(--smooth-ease) forwards; }
+.animate-surface-enter { animation: surface-enter 0.3s var(--smooth-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
